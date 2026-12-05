@@ -1,6 +1,7 @@
 // loot table that will be used
 const Loot = [];
 
+// used for disabling or enabling split value rendering, as well as a few other things in the Split section
 let splitEnable = false;
 
 // event listeners
@@ -54,13 +55,19 @@ function updateUI() {
 
     // if the table would be empty due to no loot...
     if (Loot.length == 0) {
+        // this gets EVERY element with the class loot-header
+        document.querySelectorAll('.loot-header').forEach(element => {
+            element.hidden = true;
+        });
         errorSend("list-error", "No Loot added.");
     } else {
+        document.querySelectorAll('.loot-header').forEach(element => {
+            element.hidden = false;
+        });
         errorSend("list-error", "[CLEAR]");
     }
 
     listTotalHolder.innerText = `Total Loot: $${lootTotal}`;
-    
 
     // calculate split
     let partySize = document.getElementById("party-num").value;
@@ -146,6 +153,7 @@ function updateUI() {
                 splitContainer.appendChild(loot);
             }*/
 
+            // member total value 
             let memberTotal = document.createElement("p");
             memberTotal.innerText = "Total value: $" + Number(Party[i].totalValueGiven).toFixed(2);
             splitContainer.appendChild(memberTotal);
@@ -153,9 +161,8 @@ function updateUI() {
             splitContainer.appendChild(hr);
         }
     }
-    
-    
 
+    // split totals
     let splitTotalHolder = document.getElementById("total-holder-split");
     let lootPerHolder = document.getElementById("loot-per-member-holder");
 
